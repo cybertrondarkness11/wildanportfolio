@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>JS Test</title>
+</head>
+<body>
+  <div id="portfolio-grid"></div>
+  <div id="project-modal"></div>
+  <div id="modal-close"></div>
+  <div id="modal-body-content"></div>
+  <div id="image-zoom-modal"></div>
+  <div id="zoom-target-image"></div>
+  <div id="zoom-image-title"></div>
+  <div id="zoom-image-counter"></div>
+  <div id="zoom-viewport"></div>
+
+  <div id="log-output" style="white-space: pre-wrap; font-family: monospace; padding: 20px;"></div>
+
+  <script>
+    var logs = [];
+    window.onerror = function(msg, url, line, col, err) {
+      logs.push("ERROR: " + msg + " at line " + line + ":" + col);
+      var el = document.getElementById('log-output');
+      if (el) el.innerText = logs.join('\n');
+    };
+  </script>
+  <script src="js/portfolio.js"></script>
+  <script>
+    logs.push("PROJECTS count: " + (typeof PROJECTS !== 'undefined' ? PROJECTS.length : 'UNDEFINED'));
+    logs.push("Grid children count: " + document.getElementById('portfolio-grid').children.length);
+    var el = document.getElementById('log-output');
+    if (el) el.innerText = logs.join('\n');
+  </script>
+</body>
+</html>

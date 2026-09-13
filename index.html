@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wildan Portfolio — Creative Designer, Video Editor & AI Creator</title>
+  <meta name="description" content="Premium dark luxury & light luxury glassmorphic personal portfolio of Wildan — Creative Designer, Video Editor, Motion Graphics Artist, and AI Content Creator.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Ambient Glow Background Blobs -->
+  <div class="ambient-glow-bg">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+  </div>
+
+  <!-- Interactive Canvas & Mouse Glow -->
+  <canvas id="bg-canvas" style="position: fixed; inset: 0; pointer-events: none; z-index: 0;"></canvas>
+  <div id="cursor-glow"></div>
+
+  <!-- Transparent Glass Navbar with Profile Photo Logo & Theme Switcher -->
+  <nav class="navbar" id="main-navbar">
+    <a href="#home" class="nav-brand">
+      <div class="nav-logo-icon">
+        <img src="assets/wildan-profile.jpg" alt="Wildan Profile" class="nav-logo-img">
+      </div>
+      <span>WILDAN</span>
+    </a>
+    
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" title="Toggle Dark / Light Theme" aria-label="Toggle Theme">
+        <span class="theme-toggle-icon" id="theme-icon">🌙</span>
+      </button>
+      <a href="https://wa.me/6282250561757" target="_blank" rel="noopener" class="btn btn-glass">WhatsApp Me</a>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation">☰</button>
+    </div>
+  </nav>
+
+  <!-- Main Content Wrapper -->
+  <main style="position: relative; z-index: 2;">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Left Column Copy -->
+          <div class="reveal-up">
+            <div class="hero-tag">
+              <span style="display:inline-block; width:8px; height:8px; background:var(--accent-secondary); border-radius:50%;"></span>
+              Creative Designer & AI Motion Specialist
+            </div>
+            
+            <h1 class="hero-title">
+              Creating Visual <br>
+              <span class="text-glow">Experiences That</span> <br>
+              Move People.
+            </h1>
+            
+            <p class="hero-subtitle">
+              Creative Designer • Video Editor • Motion Designer • AI Content Creator. Crafting high-converting video edits, AI digital art, and futuristic brand experiences for visionary brands.
+            </p>
+            
+            <div class="hero-cta">
+              <a href="#portfolio" class="btn btn-primary">
+                View Portfolio <span>→</span>
+              </a>
+              <a href="https://wa.me/6282250561757" target="_blank" rel="noopener" class="btn btn-glass">
+                Let's Work Together
+              </a>
+            </div>
+
+            <div class="hero-floating-skills">
+              <span class="skill-pill">🎬 Video Editing</span>
+              <span class="skill-pill">🎨 Graphic Design</span>
+              <span class="skill-pill">⚡ Motion Graphics</span>
+              <span class="skill-pill">🤖 AI Video & Art</span>
+              <span class="skill-pill">📈 Social Media</span>
+            </div>
+          </div>
+
+          <!-- Right Column Card & User Profile Photo -->
+          <div class="reveal-up">
+            <div class="hero-avatar-card glass-card floating">
+              <div class="avatar-wrapper">
+                <img src="assets/wildan-profile.jpg" alt="Wildan Portfolio Profile" class="avatar-img">
+                <div class="avatar-badge">
+                  <span class="avatar-badge-dot"></span> Available for New Projects
+                </div>
+              </div>
+              <h3 style="font-size: 1.5rem; margin-bottom: 0.2rem;">Wildan</h3>
+              <p style="font-size: 0.9rem; color: var(--accent-secondary); font-weight: 600;">Creative Designer & Video Specialist</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUSTED BY / CLIENT BRANDS MARQUEE -->
+    <section class="clients-section">
+      <div class="container">
+        <p class="clients-title">Trusted By Leading Brands, Clinics & Creative Agencies</p>
+        <div class="marquee-container">
+          <div class="marquee-track">
+            <div class="client-logo-card"><img src="assets/logos/1.png" alt="Brand Logo 1" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/2.png" alt="Brand Logo 2" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/3.png" alt="Brand Logo 3" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/4.png" alt="Brand Logo 4" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/5.png" alt="Brand Logo 5" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/6.png" alt="Brand Logo 6" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/7.png" alt="Brand Logo 7" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/8.png" alt="Brand Logo 8" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/9.png" alt="Brand Logo 9" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/10.png" alt="Brand Logo 10" class="client-logo-img"></div>
+
+            <!-- Infinite Marquee Loop Duplicate -->
+            <div class="client-logo-card"><img src="assets/logos/1.png" alt="Brand Logo 1" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/2.png" alt="Brand Logo 2" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/3.png" alt="Brand Logo 3" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/4.png" alt="Brand Logo 4" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/5.png" alt="Brand Logo 5" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/6.png" alt="Brand Logo 6" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/7.png" alt="Brand Logo 7" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/8.png" alt="Brand Logo 8" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/9.png" alt="Brand Logo 9" class="client-logo-img"></div>
+            <div class="client-logo-card"><img src="assets/logos/10.png" alt="Brand Logo 10" class="client-logo-img"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE SERVICES SECTION (What I Bring To The Table) -->
+    <section id="services" style="padding: 7rem 0;">
+      <div class="container">
+        
+        <div class="section-header reveal-up">
+          <span class="section-badge">Core Capabilities</span>
+          <h2 class="section-title">What I Bring To The Table</h2>
+          <p class="section-desc">Delivering high-converting video editing, AI digital art, graphic design, and performance-driven creative campaigns.</p>
+        </div>
+
+        <div class="services-grid">
+          
+          <!-- Service 1: Video Editing & Motion Graphics -->
+          <div class="glass-card service-card reveal-up">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </div>
+            <h3 class="service-title">Video Editing & Motion Graphics</h3>
+            <p class="service-desc">
+              Specializing in social media content, product and commercial videos, e-commerce and marketplace videos, educational and explainer videos, marketing and promotional campaigns, motion graphics, product animations, YouTube content, and high-converting video advertisements.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">Reels & TikTok</span>
+              <span class="service-tag">Commercials</span>
+              <span class="service-tag">Explainer Videos</span>
+              <span class="service-tag">YouTube Content</span>
+              <span class="service-tag">Product Animation</span>
+            </div>
+          </div>
+
+          <!-- Service 2: Graphic Design -->
+          <div class="glass-card service-card reveal-up">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <h3 class="service-title">Graphic Design</h3>
+            <p class="service-desc">
+              Design, Flyers, Banners, Posters, Carousel Posts, Twibbons, Mockups, Marketplace Design, Thumbnails
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">Design</span>
+              <span class="service-tag">Flyers</span>
+              <span class="service-tag">Banners</span>
+              <span class="service-tag">Posters</span>
+              <span class="service-tag">Carousel Posts</span>
+              <span class="service-tag">Twibbons</span>
+              <span class="service-tag">Mockups</span>
+              <span class="service-tag">Marketplace Design</span>
+              <span class="service-tag">Thumbnails</span>
+            </div>
+          </div>
+
+          <!-- Service 3: AI Video & Digital Art -->
+          <div class="glass-card service-card reveal-up">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3 class="service-title">AI Video & Digital Art</h3>
+            <p class="service-desc">
+              Powered by industry-leading AI tools, including ChatGPT, Google Gemini, Google Flow, Kling AI, Seedance, Leonardo AI, and ElevenLabs, for AI-assisted content creation, image generation, video production, voice synthesis, creative ideation, and workflow automation.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">ChatGPT</span>
+              <span class="service-tag">Google Gemini</span>
+              <span class="service-tag">Kling AI</span>
+              <span class="service-tag">Leonardo AI</span>
+              <span class="service-tag">ElevenLabs</span>
+            </div>
+          </div>
+
+          <!-- Service 4: Social Media Growth & Strategy -->
+          <div class="glass-card service-card reveal-up">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3 class="service-title">Social Media Growth & Strategy</h3>
+            <p class="service-desc">
+              End-to-end content strategy, high-converting thumbnail artwork, short-form hook optimization, audience retention planning, and viral storytelling for Instagram Reels, TikTok, and YouTube Shorts.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">Content Strategy</span>
+              <span class="service-tag">Hook Optimization</span>
+              <span class="service-tag">Viral Editing</span>
+              <span class="service-tag">Analytics Growth</span>
+            </div>
+          </div>
+
+          <!-- Service 5: Advertising Campaigns -->
+          <div class="glass-card service-card reveal-up">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 12l-4-4-4 4M12 16V8"/></svg>
+            </div>
+            <h3 class="service-title">Advertising Campaigns & Paid Ads</h3>
+            <p class="service-desc">
+              High ROAS Meta & TikTok ad creative variations, A/B video testing hooks, dynamic UGC editing, motion ad banners, and promotional campaigns engineered for maximum CTR and revenue conversion.
+            </p>
+            <div class="service-tags">
+              <span class="service-tag">Meta Ads</span>
+              <span class="service-tag">TikTok Ads</span>
+              <span class="service-tag">UGC Video Edit</span>
+              <span class="service-tag">High ROAS</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Animated Statistics Counters -->
+        <div class="stats-grid reveal-up">
+          <div class="glass-card stat-card">
+            <div class="stat-number" data-target="500+">0</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-number" data-target="20+">0</div>
+            <div class="stat-label">Brands & Clients</div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-number" data-target="1M+">0</div>
+            <div class="stat-label">Views Generated</div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-number" data-target="98%">0</div>
+            <div class="stat-label">Client Satisfaction</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" style="padding: 7rem 0; background: rgba(17, 24, 39, 0.3);">
+      <div class="container">
+        
+        <div class="section-header reveal-up">
+          <span class="section-badge">Selected Showcase</span>
+          <h2 class="section-title">Featured Works</h2>
+          <p class="section-desc">Explore projects created for leading client brands across Video Editing, Graphic Design, AI Art, Motion Graphics, Advertising, and YouTube Content.</p>
+        </div>
+
+        <!-- Filter Buttons Bar -->
+        <div class="portfolio-filter reveal-up">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="video">Video Editing</button>
+          <button class="filter-btn" data-filter="design">Graphic Design</button>
+          <button class="filter-btn" data-filter="ai">AI Design</button>
+          <button class="filter-btn" data-filter="motion">Motion Graphics</button>
+          <button class="filter-btn" data-filter="ads">Advertising</button>
+          <button class="filter-btn" data-filter="youtube">YouTube</button>
+        </div>
+
+        <!-- Dynamic Grid of Project Cards -->
+        <div class="portfolio-grid" id="portfolio-grid">
+          <!-- Javascript renders project cards here -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT ME & SKILLS SECTION -->
+    <section id="about" style="padding: 7rem 0;">
+      <div class="container">
+        
+        <div class="about-grid">
+          
+          <!-- Column 1: Story & Photo -->
+          <div class="reveal-up">
+            <span class="section-badge">About Wildan</span>
+            <h2 class="section-title" style="margin-bottom: 1.5rem;">Visual Storyteller Driven By AI & Creative Precision</h2>
+            <p style="margin-bottom: 1.2rem;">
+              Hi, I’m <strong>Wildan</strong>. Over the past 4+ years, I’ve specialized in bridging raw creative design with powerful digital storytelling. Whether it’s pacing a viral video reel, keyframing 3D motion graphics, or leveraging cutting-edge AI tools (ChatGPT, Gemini, Kling AI, Leonardo AI), my goal is always the same: create visual assets that feel expensive, high-end, and unforgettable.
+            </p>
+            <p style="margin-bottom: 2rem;">
+              I collaborate with businesses, brands, agencies, and creators to turn ideas into polished visual campaigns that captivate audiences.
+            </p>
+
+            <a href="https://wa.me/6282250561757" target="_blank" rel="noopener" class="btn btn-primary">Chat on WhatsApp</a>
+          </div>
+
+          <!-- Column 2: Animated Skill Progress Bars -->
+          <div class="reveal-up">
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Core Skill Proficiency</h3>
+            
+            <div class="skills-wrapper">
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span>Video Editing & Motion Graphics</span>
+                  <span>95%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="95%"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span>Graphic Design & Social Media Art</span>
+                  <span>92%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="92%"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span>AI Video & Digital Art Synthesis</span>
+                  <span>94%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="94%"></div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info">
+                  <span>Advertising & Social Media Growth</span>
+                  <span>90%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="90%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Official Software & AI Tool Stack Grid with Official Vector SVGs -->
+        <div class="reveal-up" style="margin-top: 5rem;">
+          <h3 style="text-align: center; font-size: 1.5rem; margin-bottom: 0.5rem;">Software & AI Tool Stack</h3>
+          <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2.5rem; font-size: 0.95rem;">Powered by industry-standard creative applications & cutting-edge AI models.</p>
+          
+          <div class="tech-stack-grid">
+            
+            <!-- Premiere Pro -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#00005B"/>
+                  <text x="25" y="65" font-family="'Space Grotesk', sans-serif" font-size="45" font-weight="bold" fill="#9999FF">Pr</text>
+                </svg>
+              </div>
+              <div class="tech-name">Premiere Pro</div>
+            </div>
+
+            <!-- After Effects -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#00005B"/>
+                  <text x="25" y="65" font-family="'Space Grotesk', sans-serif" font-size="45" font-weight="bold" fill="#9999FF">Ae</text>
+                </svg>
+              </div>
+              <div class="tech-name">After Effects</div>
+            </div>
+
+            <!-- Photoshop -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#001E36"/>
+                  <text x="25" y="65" font-family="'Space Grotesk', sans-serif" font-size="45" font-weight="bold" fill="#31A8FF">Ps</text>
+                </svg>
+              </div>
+              <div class="tech-name">Photoshop</div>
+            </div>
+
+            <!-- Illustrator -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#330000"/>
+                  <text x="25" y="65" font-family="'Space Grotesk', sans-serif" font-size="45" font-weight="bold" fill="#FF9A00">Ai</text>
+                </svg>
+              </div>
+              <div class="tech-name">Illustrator</div>
+            </div>
+
+            <!-- Figma -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#1E1E1E"/>
+                  <circle cx="38" cy="30" r="14" fill="#F24E1E"/>
+                  <circle cx="62" cy="30" r="14" fill="#FF7262"/>
+                  <circle cx="38" cy="50" r="14" fill="#A259FF"/>
+                  <circle cx="62" cy="50" r="14" fill="#1ABCFE"/>
+                  <circle cx="38" cy="70" r="14" fill="#0ACF83"/>
+                </svg>
+              </div>
+              <div class="tech-name">Figma</div>
+            </div>
+
+            <!-- Canva -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#00C4CC"/>
+                  <text x="20" y="65" font-family="'Space Grotesk', sans-serif" font-size="40" font-weight="bold" fill="#FFFFFF">Can</text>
+                </svg>
+              </div>
+              <div class="tech-name">Canva</div>
+            </div>
+
+            <!-- CapCut -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#111111"/>
+                  <path d="M30 30L50 50L30 70M70 30L50 50L70 70" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+              </div>
+              <div class="tech-name">CapCut</div>
+            </div>
+
+            <!-- ChatGPT (OpenAI) -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#10A37F"/>
+                  <circle cx="50" cy="50" r="24" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+                  <path d="M50 26V50L66 58" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="tech-name">ChatGPT</div>
+            </div>
+
+            <!-- Google Gemini -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#1A73E8"/>
+                  <path d="M50 15C50 34.33 34.33 50 15 50C34.33 50 50 65.67 50 85C50 65.67 65.67 50 85 50C65.67 50 50 34.33 50 15Z" fill="#8E24AA"/>
+                  <path d="M50 22C50 37.46 37.46 50 22 50C37.46 50 50 62.54 50 78C50 62.54 62.54 50 78 50C62.54 50 50 37.46 50 22Z" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <div class="tech-name">Google Gemini</div>
+            </div>
+
+            <!-- Google Flow Labs -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#4285F4"/>
+                  <path d="M30 30L70 50L30 70Z" fill="#FFFFFF"/>
+                  <circle cx="70" cy="50" r="10" fill="#34A853"/>
+                </svg>
+              </div>
+              <div class="tech-name">Google Flow Labs</div>
+            </div>
+
+            <!-- Kling AI -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#6D5EF8"/>
+                  <text x="24" y="65" font-family="'Space Grotesk', sans-serif" font-size="38" font-weight="bold" fill="#00D4FF">Kling</text>
+                </svg>
+              </div>
+              <div class="tech-name">Kling AI</div>
+            </div>
+
+            <!-- Leonardo AI -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#2E1065"/>
+                  <polygon points="50,20 78,78 22,78" fill="none" stroke="#8B5CF6" stroke-width="8"/>
+                  <circle cx="50" cy="52" r="10" fill="#00D4FF"/>
+                </svg>
+              </div>
+              <div class="tech-name">Leonardo AI</div>
+            </div>
+
+            <!-- ElevenLabs -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#09090B" stroke="#6D5EF8" stroke-width="2"/>
+                  <rect x="35" y="30" width="8" height="40" rx="4" fill="#FFFFFF"/>
+                  <rect x="57" y="30" width="8" height="40" rx="4" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <div class="tech-name">ElevenLabs</div>
+            </div>
+
+            <!-- Midjourney -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#000000"/>
+                  <path d="M25 70L50 30L75 70M50 30V75" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="tech-name">Midjourney</div>
+            </div>
+
+            <!-- Runway AI -->
+            <div class="tech-card">
+              <div class="tech-svg">
+                <svg viewBox="0 0 100 100">
+                  <rect width="100" height="100" rx="20" fill="#18181B"/>
+                  <text x="32" y="66" font-family="'Space Grotesk', sans-serif" font-size="45" font-weight="bold" fill="#FFFFFF">R</text>
+                </svg>
+              </div>
+              <div class="tech-name">Runway AI</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" style="padding: 7rem 0; background: rgba(17, 24, 39, 0.3);">
+      <div class="container">
+        
+        <div class="section-header reveal-up">
+          <span class="section-badge">Client Words</span>
+          <h2 class="section-title">What Clients Say</h2>
+          <p class="section-desc">Feedback from brand directors, agency leads, and business owners.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          
+          <!-- Testimonial 1: Dzul -->
+          <div class="glass-card testimonial-card reveal-up">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="testimonial-quote">"Makasih yaa. Kualitas gambarnya juara, bersih dan tajam banget keliatan HD-nya. Beneran sesuai ekspektasi bahkan lebih bagus dari aslinya. Sukses terus ya bg!"</p>
+            </div>
+            <div class="client-info">
+              <img src="assets/testimonials/dzul.jpg" alt="Dzul Avatar" class="client-avatar">
+              <div>
+                <div class="client-name">Dzul</div>
+                <div class="client-role">E-Commerce Specialist</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2: Indah -->
+          <div class="glass-card testimonial-card reveal-up">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="testimonial-quote">"Hallo bang, aku masih ksih testi nihh. Btw aku suka bgt sama kualitasnya super HD bgt bener-bener sesuai ekspektasi akuu😍 gambarnya bener-bener detail jadi keliatan kaya bukan editan asli sih keren bgtt aku bakal repeat order lagii untuk ide jualan ku selanjutnya, mkasih banyak ya bang!!!"</p>
+            </div>
+            <div class="client-info">
+              <img src="assets/testimonials/indah.png" alt="Indah Avatar" class="client-avatar">
+              <div>
+                <div class="client-name">Indah</div>
+                <div class="client-role">Owner, Yuntea</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3: Tika Rosmayanti -->
+          <div class="glass-card testimonial-card reveal-up">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="testimonial-quote">"Keren!! Gambar produknya kelihatan jelas tajam dan ga pecah...thx!"</p>
+            </div>
+            <div class="client-info">
+              <img src="assets/testimonials/tika.jpg" alt="Tika Rosmayanti Avatar" class="client-avatar">
+              <div>
+                <div class="client-name">Tika Rosmayanti</div>
+                <div class="client-role">Pemilik UMKM</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT & FAQ SECTION -->
+    <section id="contact" style="padding: 7rem 0;">
+      <div class="container">
+        
+        <div class="section-header reveal-up">
+          <span class="section-badge">Get In Touch</span>
+          <h2 class="section-title">Let's Build Something Amazing</h2>
+          <p class="section-desc">Have a project in mind or need custom video editing, graphic design & AI art work? Send a direct WhatsApp message below.</p>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Contact Form (Redirects to WhatsApp) -->
+          <div class="glass-card contact-form reveal-up">
+            <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Send a Project Inquiry</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 1rem;">Fill in your details to open an instant WhatsApp chat with Wildan (0822-5056-1757).</p>
+
+            <form id="contact-form">
+              <div class="form-group">
+                <label class="form-label" for="form-name">Your Name</label>
+                <input type="text" id="form-name" class="form-input" placeholder="e.g. Alex Morgan" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="form-email">Email Address</label>
+                <input type="email" id="form-email" class="form-input" placeholder="alex@company.com" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="form-message">Project Message</label>
+                <textarea id="form-message" class="form-textarea" placeholder="Tell me about your project, timeline, and goals..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                Submit Inquiry to WhatsApp <span>💬</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- FAQ Accordion -->
+          <div class="reveal-up">
+            <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Frequently Asked Questions</h3>
+
+            <div class="faq-accordion">
+              
+              <div class="faq-item active">
+                <button class="faq-question">
+                  <span>What is your typical turnaround time?</span>
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                  For short-form Reels, TikToks, and social ads, turnaround is typically 24-48 hours. Larger commercial edits and motion graphics packages take 5-10 business days depending on scope.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question">
+                  <span>Do you accept remote projects?</span>
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                  Yes! I work with clients and companies across Indonesia and globally. We communicate smoothly via WhatsApp (0822-5056-1757), Email, Slack, or Google Meet.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question">
+                  <span>How many revisions are included?</span>
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                  All packages include 2 rounds of full revisions to ensure your complete satisfaction. Feedback is easily marked up step by step.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question">
+                  <span>Can you create custom AI visual assets?</span>
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                  Engineered with ChatGPT, Gemini, Google Flow Labs, Kling AI, Seedance, Leonardo AI, and ElevenLabs to generate unique images, voiceovers, and video sequences tailored specifically to your brand.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer gradient-border-bottom">
+    <div class="container">
+      
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-brand">
+            <div class="nav-logo-icon">
+              <img src="assets/wildan-profile.jpg" alt="Wildan Profile" class="nav-logo-img">
+            </div>
+            <span>WILDAN</span>
+          </div>
+          <p>Designing the future of visual media through video editing, motion graphics, graphic design, and generative AI visual solutions.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home" class="footer-link">Home</a></li>
+            <li><a href="#services" class="footer-link">Services</a></li>
+            <li><a href="#portfolio" class="footer-link">Portfolio</a></li>
+            <li><a href="#about" class="footer-link">About</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Capabilities</h4>
+          <ul class="footer-links">
+            <li><a href="#services" class="footer-link">Video Editing & Motion</a></li>
+            <li><a href="#services" class="footer-link">Graphic Design & Art</a></li>
+            <li><a href="#services" class="footer-link">AI Video & Digital Art</a></li>
+            <li><a href="#services" class="footer-link">Social Media & Ads</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Connect</h4>
+          <div class="social-links">
+            <a href="mailto:wildanfi1212@gmail.com" class="social-icon" title="Email: wildanfi1212@gmail.com">✉</a>
+            <a href="https://www.instagram.com/wildanfii/" target="_blank" rel="noopener" class="social-icon" title="Instagram: @wildanfii">📸</a>
+            <a href="https://www.linkedin.com/in/wildan-firdaus-bb510a3a7" target="_blank" rel="noopener" class="social-icon" title="LinkedIn: Wildan Firdaus">💼</a>
+            <a href="https://wa.me/6282250561757" target="_blank" rel="noopener" class="social-icon" title="WhatsApp: 082250561757">💬</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Wildan Portfolio. All rights reserved.</div>
+        <div>Built with Glassmorphic UI & WhatsApp Direct Integration</div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="project-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-body" id="modal-body-content">
+        <!-- Content injected dynamically via portfolio.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFESSIONAL FULL-SCREEN IMAGE ZOOM LIGHTBOX -->
+  <div class="zoom-modal-backdrop" id="image-zoom-modal">
+    <div class="zoom-toolbar">
+      <div class="zoom-info">
+        <span class="zoom-title" id="zoom-image-title">Preview Foto</span>
+        <span class="zoom-counter" id="zoom-image-counter">1 / 1</span>
+      </div>
+      <div class="zoom-controls">
+        <button class="zoom-btn" id="zoom-out-btn" title="Zoom Out ( - )">−</button>
+        <button class="zoom-btn" id="zoom-reset-btn" title="Reset Zoom ( 100% )">100%</button>
+        <button class="zoom-btn" id="zoom-in-btn" title="Zoom In ( + )">+</button>
+        <button class="zoom-btn" id="zoom-open-btn" title="Open Full Image in New Tab">↗</button>
+        <button class="zoom-btn zoom-close-btn" id="zoom-close-btn" title="Close ( Esc )">✕</button>
+      </div>
+    </div>
+    
+    <button class="zoom-nav-btn zoom-prev-btn" id="zoom-prev-btn" title="Previous Image ( Left Arrow )">‹</button>
+    <button class="zoom-nav-btn zoom-next-btn" id="zoom-next-btn" title="Next Image ( Right Arrow )">›</button>
+
+    <div class="zoom-viewport" id="zoom-viewport">
+      <img src="" alt="Zoomed Image" id="zoom-target-image" class="zoom-img">
+    </div>
+    
+    <div class="zoom-hint">Klik foto untuk Zoom / Geser mouse • Gunakan tombol panah [ ← ] [ → ] untuk melihat foto lain</div>
+  </div>
+
+  <!-- JavaScript Modules with Cache Busters -->
+  <script src="js/canvas-bg.js?v=37.0"></script>
+  <script src="js/portfolio.js?v=37.0"></script>
+  <script src="js/animations.js?v=37.0"></script>
+  <script src="js/app.js?v=37.0"></script>
+</body>
+</html>
