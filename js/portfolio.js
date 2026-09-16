@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    WILDAN PORTFOLIO - BRAND PORTFOLIO HUBS & CASE STUDY LIGHTBOX
    Folder-Based Hierarchy: Category -> Brand Folder -> Assets Collection
    ========================================================================== */
@@ -4254,6 +4254,31 @@ function initPortfolio() {
     });
   });
 
+  // Resolution Switcher Handler (720p SD / 1080p HD)
+  window.switchVideoQuality = function(btn, quality) {
+    const container = btn.closest('.modal-media') || btn.closest('.modal-media-wrapper') || document.getElementById('modal-main-media');
+    if (!container) return;
+    
+    const video = container.querySelector('video');
+    const buttons = container.querySelectorAll('.quality-btn');
+    
+    buttons.forEach(b => {
+      b.classList.remove('active-720p', 'active-1080p');
+    });
+
+    if (quality === '1080p') {
+      btn.classList.add('active-1080p');
+    } else {
+      btn.classList.add('active-720p');
+    }
+
+    if (video) {
+      video.setAttribute('data-quality', quality);
+      const isPaused = video.paused;
+      if (!isPaused) video.play().catch(e=>{});
+    }
+  };
+
   // Modal Open Function for Brand Folders & Artwork Assets
   function openModal(project) {
     if (!modalBackdrop || !modalBody) return;
@@ -4262,12 +4287,18 @@ function initPortfolio() {
     const imageItems = project.items ? project.items.filter(item => item.img && !item.video) : [];
 
     modalBody.innerHTML = `
-      <div class="modal-media" id="modal-main-media" onclick="${!isVideo ? `window.openZoomViewerForProject('${project.id}', 0)` : ''}">
-        ${isVideo ? 
-          `<video src="${project.embedVideo}" controls autoplay loop muted style="width:100%; height:100%; object-fit:contain; background:#000;"></video>` : 
-          `<img src="${project.embedVideo}" alt="${project.title}">
-           <div class="modal-media-zoom-overlay">🔍 Klik untuk Zoom Fullscreen</div>`
-        }
+      <div class="modal-media" id="modal-main-media" style="position:relative;" onclick="${!isVideo ? `window.openZoomViewerForProject('${project.id}', 0)` : ''}">
+        ${isVideo ? `
+          <div class="quality-selector-bar" onclick="event.stopPropagation();">
+            <span class="quality-label">Kualitas:</span>
+            <button class="quality-btn active-720p" onclick="window.switchVideoQuality(this, '720p')">720p SD</button>
+            <button class="quality-btn" onclick="window.switchVideoQuality(this, '1080p')">1080p HD ✨</button>
+          </div>
+          <video id="modal-video-player" src="${project.embedVideo}" controls autoplay loop muted preload="metadata" data-quality="720p" style="width:100%; height:100%; object-fit:contain; background:#000;"></video>
+        ` : `
+          <img src="${project.embedVideo}" alt="${project.title}" loading="lazy">
+          <div class="modal-media-zoom-overlay">🔍 Klik untuk Zoom Fullscreen</div>
+        `}
       </div>
       <div class="modal-header-text" style="margin-bottom: 1.5rem;">
         <span class="section-badge" style="${project.youtubeUrl ? 'background:rgba(220,38,38,0.9); color:#fff;' : ''}">📁 Folder ${project.client} • ${project.categoryName} • ${project.metric}</span>
@@ -4300,9 +4331,9 @@ function initPortfolio() {
                 <div class="glass-card" style="padding: 0.9rem; border-radius: 16px; cursor: pointer;" onclick="window.onItemClick('${project.id}', ${idx}, ${isItemVid})">
                   <div style="aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; margin-bottom: 0.8rem; border: 1px solid var(--glass-border); background: #000; position: relative;">
                     ${isItemVid ? 
-                      `<video src="${mediaSrc.includes('#t=') ? mediaSrc : mediaSrc + '#t=1.0'}" style="width: 100%; height: 100%; object-fit: cover;" autoplay loop muted playsinline preload="metadata" onloadedmetadata="if(this.currentTime<0.5) this.currentTime=1.0;"></video>
+                      `<video src="${mediaSrc.includes('#t=') ? mediaSrc : mediaSrc + '#t=1.0'}" style="width: 100%; height: 100%; object-fit: cover;" autoplay loop muted playsinline preload="none" onloadedmetadata="if(this.currentTime<0.5) this.currentTime=1.0;"></video>
                        <span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.25); font-size:2rem; color:#fff; pointer-events:none; text-shadow:0 2px 10px rgba(0,0,0,0.8);">▶</span>` : 
-                      `<img src="${coverSrc || item.img}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover;">
+                      `<img src="${coverSrc || item.img}" alt="${item.name}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
                        <div class="modal-media-zoom-overlay" style="bottom:0.5rem; right:0.5rem; font-size:0.75rem; padding:0.25rem 0.6rem;">🔍 Zoom</div>`
                     }
                   </div>
