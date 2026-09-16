@@ -1471,6 +1471,12 @@
   color: #ffffff;
 }
 
+.quality-btn.active-360p {
+  background: linear-gradient(135deg, #10B981, #059669) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4);
+}
+
 .quality-btn.active-720p {
   background: linear-gradient(135deg, #8B5CF6, #6D5EF8) !important;
   color: #ffffff !important;
@@ -1482,5 +1488,61 @@
   color: #ffffff !important;
   box-shadow: 0 2px 12px rgba(0, 212, 255, 0.6);
 }
+
+/* Card Thumbnail Poster & Video Loading Fallback */
+.project-thumb {
+  background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 50%, #020617 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.video-poster-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(30, 27, 75, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+  color: var(--text-primary);
+  gap: 0.6rem;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.video-poster-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.5);
+}
+
+.video-poster-badge {
+  font-size: 0.78rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  background: rgba(139, 92, 246, 0.25);
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  color: #c084fc;
+  padding: 0.3rem 0.85rem;
+  border-radius: 20px;
+}
+
+.card-video-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.3s ease;
+}
+
 
 

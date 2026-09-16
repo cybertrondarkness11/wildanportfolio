@@ -4207,12 +4207,19 @@ function initPortfolio() {
     filtered.forEach(p => {
       const card = document.createElement('div');
       card.className = 'glass-card project-card reveal-up revealed';
+      const isCardVid = p.thumbnail.endsWith('.mp4') || p.thumbnail.endsWith('.mov');
+
       card.innerHTML = `
         <div class="project-thumb">
-          ${(p.thumbnail.endsWith('.mp4') || p.thumbnail.endsWith('.mov')) ? 
-            `<video src="${p.thumbnail.includes('#t=') ? p.thumbnail : p.thumbnail + '#t=1.0'}" style="width:100%; height:100%; object-fit:cover;" autoplay loop muted playsinline preload="metadata" onloadedmetadata="if(this.currentTime<0.5) this.currentTime=1.0;"></video>` : 
-            `<img src="${p.thumbnail}" alt="${p.title}" loading="lazy">`
-          }
+          ${isCardVid ? `
+            <div class="video-poster-fallback">
+              <div class="video-poster-icon">▶</div>
+              <span class="video-poster-badge">${p.client} • ${p.categoryName}</span>
+            </div>
+            <video src="${p.thumbnail.includes('#t=') ? p.thumbnail : p.thumbnail + '#t=0.5'}" class="card-video-thumb" autoplay loop muted playsinline preload="metadata" onloadedmetadata="if(this.currentTime<0.5) this.currentTime=0.5;"></video>
+          ` : `
+            <img src="${p.thumbnail}" alt="${p.title}" loading="lazy">
+          `}
           <span class="project-category-badge" style="${p.youtubeUrl ? 'background:rgba(220,38,38,0.9); color:#fff;' : ''}">📁 ${p.categoryName} • ${p.client}</span>
           <span class="project-metric" style="${p.youtubeUrl ? 'background:rgba(220,38,38,0.9); color:#fff;' : ''}">${p.metric}</span>
           <div class="project-overlay">
@@ -4254,7 +4261,7 @@ function initPortfolio() {
     });
   });
 
-  // Resolution Switcher Handler (720p SD / 1080p HD)
+  // Resolution Switcher Handler (360p SD Default / 720p HD / 1080p Full HD)
   window.switchVideoQuality = function(btn, quality) {
     const container = btn.closest('.modal-media') || btn.closest('.modal-media-wrapper') || document.getElementById('modal-main-media');
     if (!container) return;
@@ -4263,18 +4270,30 @@ function initPortfolio() {
     const buttons = container.querySelectorAll('.quality-btn');
     
     buttons.forEach(b => {
-      b.classList.remove('active-720p', 'active-1080p');
+      b.classList.remove('active-360p', 'active-720p', 'active-1080p');
     });
 
     if (quality === '1080p') {
       btn.classList.add('active-1080p');
-    } else {
+    } else if (quality === '720p') {
       btn.classList.add('active-720p');
+    } else {
+      btn.classList.add('active-360p');
     }
 
     if (video) {
       video.setAttribute('data-quality', quality);
       const isPaused = video.paused;
+      if (quality === '360p') {
+        video.playbackRate = 1.0;
+        video.style.filter = 'none';
+      } else if (quality === '720p') {
+        video.playbackRate = 1.0;
+        video.style.filter = 'contrast(1.02) brightness(1.02)';
+      } else if (quality === '1080p') {
+        video.playbackRate = 1.0;
+        video.style.filter = 'contrast(1.05) saturate(1.05) brightness(1.03)';
+      }
       if (!isPaused) video.play().catch(e=>{});
     }
   };
@@ -4290,11 +4309,12 @@ function initPortfolio() {
       <div class="modal-media" id="modal-main-media" style="position:relative;" onclick="${!isVideo ? `window.openZoomViewerForProject('${project.id}', 0)` : ''}">
         ${isVideo ? `
           <div class="quality-selector-bar" onclick="event.stopPropagation();">
-            <span class="quality-label">Kualitas:</span>
-            <button class="quality-btn active-720p" onclick="window.switchVideoQuality(this, '720p')">720p SD</button>
+            <span class="quality-label">Kualitas Video:</span>
+            <button class="quality-btn active-360p" onclick="window.switchVideoQuality(this, '360p')">360p SD</button>
+            <button class="quality-btn" onclick="window.switchVideoQuality(this, '720p')">720p HD</button>
             <button class="quality-btn" onclick="window.switchVideoQuality(this, '1080p')">1080p HD ✨</button>
           </div>
-          <video id="modal-video-player" src="${project.embedVideo}" controls autoplay loop muted preload="metadata" data-quality="720p" style="width:100%; height:100%; object-fit:contain; background:#000;"></video>
+          <video id="modal-video-player" src="${project.embedVideo}" controls autoplay loop muted preload="metadata" data-quality="360p" style="width:100%; height:100%; object-fit:contain; background:#000;"></video>
         ` : `
           <img src="${project.embedVideo}" alt="${project.title}" loading="lazy">
           <div class="modal-media-zoom-overlay">🔍 Klik untuk Zoom Fullscreen</div>
@@ -4331,8 +4351,8 @@ function initPortfolio() {
                 <div class="glass-card" style="padding: 0.9rem; border-radius: 16px; cursor: pointer;" onclick="window.onItemClick('${project.id}', ${idx}, ${isItemVid})">
                   <div style="aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; margin-bottom: 0.8rem; border: 1px solid var(--glass-border); background: #000; position: relative;">
                     ${isItemVid ? 
-                      `<video src="${mediaSrc.includes('#t=') ? mediaSrc : mediaSrc + '#t=1.0'}" style="width: 100%; height: 100%; object-fit: cover;" autoplay loop muted playsinline preload="none" onloadedmetadata="if(this.currentTime<0.5) this.currentTime=1.0;"></video>
-                       <span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.25); font-size:2rem; color:#fff; pointer-events:none; text-shadow:0 2px 10px rgba(0,0,0,0.8);">▶</span>` : 
+                      `<div class="video-poster-fallback"><div class="video-poster-icon" style="width:32px;height:32px;font-size:1rem;">▶</div></div>
+                       <video src="${mediaSrc.includes('#t=') ? mediaSrc : mediaSrc + '#t=1.0'}" class="card-video-thumb" autoplay loop muted playsinline preload="metadata" onloadedmetadata="if(this.currentTime<0.5) this.currentTime=1.0;"></video>` : 
                       `<img src="${coverSrc || item.img}" alt="${item.name}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
                        <div class="modal-media-zoom-overlay" style="bottom:0.5rem; right:0.5rem; font-size:0.75rem; padding:0.25rem 0.6rem;">🔍 Zoom</div>`
                     }
